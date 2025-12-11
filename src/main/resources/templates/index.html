@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Event Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Event Management System</h1>
+
+<div class="btn-group">
+    <a href="/events" class="btn blue">View Events</a>
+    <a href="/create" class="btn green">Create Event</a>
+</div>
+
+<h2>All Events</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th><th>Description</th><th>Date</th><th>Organizer</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="e : ${events}">
+            <td th:text="${e.title}"></td>
+            <td th:text="${e.description}"></td>
+            <td th:text="${e.date}"></td>
+            <td th:text="${e.organizer}"></td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
